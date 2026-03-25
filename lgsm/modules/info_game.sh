@@ -1727,6 +1727,9 @@ fn_info_game_q4() {
 # Example: set sv_hostname "SERVERNAME"
 # Filetype: cfg
 fn_info_game_ql() {
+	local lgsm_port="${port}"
+	local lgsm_statsport="${zmqport}"
+	local lgsm_rconport="${zmqrconport}"
 	if [ -f "${servercfgfullpath}" ]; then
 		fn_info_game_quakec "configip" "net_ip"
 		fn_info_game_quakec "maxplayers" "sv_maxClients"
@@ -1739,13 +1742,13 @@ fn_info_game_ql() {
 	fi
 	configip="${configip:-"0.0.0.0"}"
 	maxplayers="${maxplayers:-"0"}"
-	port="${port:-"0"}"
+	port="${lgsm_port:-${port:-"0"}}"
 	queryport="${port}"
 	rconpassword="${rconpassword:-"NOT SET"}"
-	rconport="${rconport:-"0"}"
+	rconport="${lgsm_rconport:-${rconport:-"0"}}"
 	servername="${servername:-"NOT SET"}"
 	serverpassword="${serverpassword:-"NOT SET"}"
-	statsport="${statsport:-"0"}"
+	statsport="${lgsm_statsport:-${statsport:-"0"}}"
 }
 
 # Config Type: QuakeC

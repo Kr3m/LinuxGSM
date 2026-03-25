@@ -515,6 +515,11 @@ else
 	# Reloads start parameter to ensure all vars in startparameters are set.
 	# Will reload the last defined startparameter.
 	fn_reload_startparameters() {
+		source "${configdirserver}/_default.cfg"
+		source "${configdirserver}/common.cfg"
+		source "${configdirserver}/secrets-common.cfg"
+		source "${configdirserver}/${selfname}.cfg"
+		source "${configdirserver}/secrets-${selfname}.cfg"
 		# reload Wurm config.
 		if [ "${shortname}" == "wurm" ]; then
 			# shellcheck source=/dev/null
